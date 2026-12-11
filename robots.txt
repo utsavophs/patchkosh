@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/admin/
 
-Sitemap: https://patchkosh.pages.dev/sitemap.xml
+Sitemap: https://patchkosh.sevaportal.workers.dev/sitemap.xml

@@ -78,7 +78,7 @@ async function fetchAllAutoNews() {
   const results = await Promise.allSettled(
     entries.map(async ([category, feedUrl]) => {
       const res = await fetch(feedUrl, {
-        headers: { "User-Agent": "PatchKoshBot/1.0 (+https://patchkosh.pages.dev)" }
+        headers: { "User-Agent": "PatchKoshBot/1.0 (+https://patchkosh.sevaportal.workers.dev)" }
       });
       if (!res.ok) return [];
       const xml = await res.text();
