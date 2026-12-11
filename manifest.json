@@ -1,0 +1,30 @@
+{
+  "name": "PatchKosh — World News, India, Tech, Sports & Global Updates",
+  "short_name": "PatchKosh",
+  "description": "The World's Pulse. Every Story. Unfiltered. Breaking global news across World, India, Tech, Business, Sports, Gaming, and Science.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

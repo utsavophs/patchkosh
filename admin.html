@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Editorial Admin — PatchKosh</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="index.html" class="brand">
+        <img src="favicon.svg" alt="PatchKosh Logo" />
+        <div>
+          <div class="brand-title">PATCHKOSH ADMIN</div>
+          <div class="brand-slogan">Global Newsroom CMS</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline">&larr; View Live Site</a>
+        <button id="logoutBtn" class="btn btn-crimson" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="loginBox" class="container" style="max-width:420px; margin-top:70px;">
+    <div class="panel">
+      <h2 style="font-family:var(--font-serif); margin-bottom:8px;">Newsroom Login</h2>
+      <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:18px;">Enter password to manage global stories, LIVE headlines, and site slogan.</p>
+      <div class="form-group">
+        <label>Password (Default: patchkosh2026)</label>
+        <input type="password" id="adminPass" placeholder="Enter password..." />
+      </div>
+      <button id="loginBtn" class="btn btn-crimson" style="width:100%; justify-content:center;">Unlock Newsroom</button>
+      <p id="loginErr" style="color:var(--accent); font-size:0.82rem; margin-top:10px; display:none;">Incorrect password.</p>
+    </div>
+  </div>
+
+  <div id="dashboard" class="container" style="display:none; margin-top:30px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+      <h2 style="font-family:var(--font-serif);">Manage Global Stories &amp; Brand</h2>
+      <div style="display:flex; gap:10px;">
+        <button id="exportBtn" class="btn btn-outline">Export JSON</button>
+        <button id="saveCloudBtn" class="btn btn-crimson">Save &amp; Publish</button>
+      </div>
+    </div>
+
+    <div id="statusBanner" style="display:none; padding:10px 14px; margin-bottom:16px; border:1px solid #16a34a; border-radius:6px; font-size:0.86rem; font-weight:600; background:var(--bg-surface);"></div>
+    <div class="admin-grid">
+      <div style="display:flex; flex-direction:column; gap:22px;">
+        <div class="panel">
+          <h3 id="formTitle" style="font-family:var(--font-serif); margin-bottom:14px;">Publish New Story</h3>
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label>Headline</label>
+            <input type="text" id="pTitle" placeholder="e.g. Global AI Accord Signed at International Summit" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="pCategory">
+                <option value="World">World</option>
+                <option value="India">India</option>
+                <option value="Tech">Tech</option>
+                <option value="Business">Business</option>
+                <option value="Sports">Sports</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Science">Science</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Location / Region</label>
+              <input type="text" id="pRegion" placeholder="e.g. New Delhi / Global" />
+            </div>
+          </div>
+          <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="pLive" style="width:auto;" />
+            <label for="pLive" style="margin:0; cursor:pointer;">Pin as Featured LIVE Lead Story</label>
+          </div>
+          <div class="form-group">
+            <label>Summary</label>
+            <textarea id="pSummary" placeholder="Clear editorial summary of the story..."></textarea>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button id="addPostBtn" class="btn btn-crimson" style="flex:1; justify-content:center;">Save Story</button>
+            <button id="cancelEditBtn" class="btn btn-outline" style="display:none;">Cancel</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-family:var(--font-serif); margin-bottom:14px;">Brand &amp; Global Slogan</h3>
+          <div class="form-group">
+            <label>Website Name</label>
+            <input type="text" id="sName" />
+          </div>
+          <div class="form-group">
+            <label>Global Slogan (Under Logo)</label>
+            <input type="text" id="sSlogan" />
+          </div>
+          <div class="form-group">
+            <label>Top Bar Ticker</label>
+            <input type="text" id="sTicker" />
+          </div>
+          <div class="form-group" style="display:flex; align-items:center; gap:8px; margin-top:12px;">
+            <input type="checkbox" id="sAutoNews" style="width:auto;" checked />
+            <label for="sAutoNews" style="margin:0; cursor:pointer;">Enable Auto-News RSS Engine (Hybrid Live Feeds)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="font-family:var(--font-serif); margin-bottom:14px;">Published Stories (<span id="postCount">0</span>)</h3>
+        <div id="adminPostList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="default-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

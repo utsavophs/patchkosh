@@ -1,0 +1,16 @@
+{
+  "name": "patchkosh",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "triggers": {
+    "crons": ["*/30 * * * *"]
+  }
+  // Uncomment below after creating KV namespace in Cloudflare Dashboard:
+  // "kv_namespaces": [
+  //   { "binding": "PATCHKOSH_KV", "id": "YOUR_KV_NAMESPACE_ID" }
+  // ]
+}
